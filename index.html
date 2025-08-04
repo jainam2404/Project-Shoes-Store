@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puma | Forever Faster</title>
+    <link rel="icon" href="./images/puma-icon.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      header {
+        width: 100%;
+        height: 70px;
+        display: flex;
+        justify-content: space-between;
+        background-color: black;
+      }
+      .nav-left {
+        width: 70%;
+        height: 70px;
+        display: flex;
+      }
+      .logo {
+        width: 100px;
+        height: 65px;
+      }
+      .nav-left ul {
+        display: flex;
+        align-self: center;
+        list-style: none;
+      }
+      .nav-left a {
+        text-decoration: none;
+        padding: 0px 15px;
+        color: white;
+        font-weight: bold;
+      }
+      .nav-left a:hover {
+        border-bottom: 2px solid #ffbf00;
+        padding-bottom: 5px;
+      }
+      .hamburger {
+        display: none;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+        padding: 20px;
+      }
+      .nav-right {
+        display: flex;
+        width: 30%;
+        height: 70px;
+        justify-content: end;
+      }
+      .nav-right button {
+        align-self: center;
+        margin-top: 0px;
+        border-radius: 5px;
+        height: 40px;
+        color: white;
+        font-weight: bold;
+        background-color: transparent;
+      }
+
+      .nav-right ul {
+        display: flex;
+        list-style: none;
+        align-self: center;
+        padding: 0px 15px;
+      }
+      .nav-right button:hover {
+        cursor: pointer;
+        border-color: white;
+        border: 1px solid white;
+        border-radius: 5px;
+      }
+      .nav-right li {
+        margin-right: 20px;
+      }
+      .nav-right li :hover {
+        cursor: pointer;
+        border-radius: 50%;
+      }
+      /* .section-1 {
+        width: 100%;
+        height: 300px;
+        text-align: center;
+        padding: 20px;
+      }
+      .circle {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      .circles {
+        display: flex;
+        flex-shrink: 0;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border-color: #ffbf00;
+        cursor: pointer;
+        margin-left: 20px;
+        background-color: #ffdc73;
+      }
+      .circles p {
+        font-size: medium;
+        margin-top: 80px;
+        padding: 10px;
+      } */
+      .section-1 {
+        width: 100%;
+        height: auto;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .circle {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap; /* allow circles to wrap on smaller screens */
+        margin-top: 20px;
+      }
+
+      .circles {
+        display: flex;
+        flex-shrink: 0;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 2px solid #ffbf00;
+        cursor: pointer;
+        margin: 10px;
+        background-color: #ffdc73;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .circles p {
+        font-size: medium;
+        margin: 0;
+        padding: 10px;
+      }
+
+      /* .section-2 {
+        display: flex;
+        width: 100%;
+        height: 500px;
+        background-color: #a0342c;
+      }
+      .contain-1 {
+        width: 50%;
+        align-content: center;
+        padding-left: 50px;
+      }
+      .contain-1 img {
+        width: 80%;
+        height: 80%;
+      }
+      .contain-2 {
+        width: 50%;
+      }
+      .contain-2 h1 {
+        text-align: center;
+        margin-top: 50px;
+        padding: 20px;
+        color: white;
+        font-size: 50px;
+      }
+      .contain-2 p {
+        text-align: center;
+        padding: 5px;
+        color: white;
+        font-size: 30px;
+      }
+      .buttons {
+        display: flex;
+        justify-content: center;
+      }
+      button {
+        padding: 10px 20px;
+        margin-top: 40px;
+        margin-left: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        color: black;
+        border: none;
+        font-weight: bold;
+      } */
+      .section-2 {
+        display: flex;
+        width: 100%;
+        height: auto; /* Let content define height */
+        background-color: #a0342c;
+        flex-wrap: wrap; /* Ensure child items can wrap */
+      }
+
+      .contain-1,
+      .contain-2 {
+        width: 50%;
+        box-sizing: border-box;
+      }
+
+      .contain-1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 50px;
+      }
+
+      .contain-1 img {
+        width: 80%;
+        height: auto;
+      }
+
+      .contain-2 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .contain-2 h1 {
+        text-align: center;
+        margin-top: 50px;
+        padding: 20px;
+        color: white;
+        font-size: 50px;
+      }
+
+      .contain-2 p {
+        text-align: center;
+        padding: 5px;
+        color: white;
+        font-size: 30px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 20px 10px 0 10px;
+        font-size: 16px;
+        cursor: pointer;
+        color: black;
+        border: none;
+        font-weight: bold;
+      }
+
+      .section-3 {
+        width: 100%;
+        height: 600px;
+        text-align: center;
+      }
+      .section-3 h1 {
+        font-weight: bold;
+        font-size: 40px;
+        margin: 25px;
+      }
+      .section-3 p {
+        font-weight: 200;
+        font-size: 20px;
+        margin: 25px;
+      }
+      .card {
+        display: flex;
+        width: 100%;
+        height: 400px;
+        gap: 20px;
+        padding: 20px;
+      }
+      .card p {
+        position: absolute;
+        align-self: end;
+        font-weight: bold;
+        font-size: 20px;
+        text-align: left;
+        padding-left: 10px;
+      }
+      .card-items {
+        width: 100%;
+        height: 420px;
+        align-self: center;
+        display: grid;
+        align-content: center;
+        grid-template-columns: auto auto auto auto;
+        cursor: pointer;
+        position: relative;
+      }
+      .card-items img {
+        width: 100%;
+        height: 420px;
+        transition-duration: 0.3s;
+      }
+      .card-items img:hover {
+        transform: scale(1.1);
+        overflow-y: hidden;
+      }
+      .section-4 {
+        width: 100%;
+        height: 600px;
+        text-align: center;
+      }
+      .f1 {
+        width: 100%;
+        height: 500px;
+        background-image: url(./images/F1.jpeg);
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .f1-right {
+        float: right;
+        margin-right: 20px;
+        margin-top: 150px;
+        font-size: 21px;
+      }
+
+      .f1-right p {
+        text-align: right;
+      }
+
+      .f1-right button {
+        float: right;
+        margin-top: 20px;
+        background-color: silver;
+      }
+      .section-5 {
+        width: 100%;
+        height: 500px;
+        text-align: center;
+      }
+      .emirates {
+        width: 100%;
+        height: 90%;
+        color: white;
+        background-image: url(./images/background-emirates.png);
+        background-repeat: no-repeat;
+        background-size: auto;
+      }
+      .emirates-left {
+        float: left;
+        margin-left: 20px;
+        margin-top: 150px;
+        font-size: 21px;
+      }
+
+      .emirates-left h1 {
+        text-align: left;
+        text-align: justify;
+        padding: 10px;
+      }
+
+      .emirates-left button {
+        float: left;
+        margin-top: 20px;
+        margin-left: 0px;
+        background-color: rgb(251, 248, 248);
+      }
+      .section-6 {
+        width: 100%;
+        height: 600px;
+        text-align: left;
+      }
+      .section-6 h1 {
+        font-size: 40px;
+      }
+      .cards {
+        display: flex;
+        width: 100%;
+        height: 500px;
+        gap: 20px;
+        overflow-x: scroll;
+      }
+      .cards-items {
+        width: 300px;
+        height: 400px;
+        margin-top: 20px;
+        flex-shrink: 0;
+      }
+
+      .cards-items img {
+        width: 100%;
+        height: 300px;
+      }
+      .cards-items p {
+        margin-left: 10px;
+        height: 70px;
+      }
+      .price {
+        width: 100%;
+        display: flex;
+        font-weight: bold;
+      }
+      footer {
+        background-color: black;
+        width: 100%;
+        height: 500px;
+        display: flex;
+      }
+      .foot-left {
+        width: 20%;
+        height: 400px;
+        padding: 20px;
+        margin: 20px;
+      }
+      .foot-left h1 {
+        font-size: 25px;
+        color: white;
+        margin: 20px;
+      }
+      .foot-left a {
+        text-decoration: none;
+        color: white;
+        padding: 20px;
+      }
+      .foot-left li {
+        margin-bottom: 15px;
+        list-style: none;
+      }
+      .foot-middle {
+        width: 20%;
+        height: 400px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      .foot-middle li {
+        padding-top: 20px;
+        list-style: none;
+      }
+      .foot-middle a {
+        text-decoration: none;
+        color: white;
+        padding: 20px;
+      }
+      .foot-right {
+        width: 20%;
+        height: 400px;
+        padding: 10px;
+        margin-top: 20px;
+        margin-left: 20px;
+      }
+      .foot-right h1 {
+        font-size: 25px;
+        color: white;
+        margin: 10px;
+      }
+      .foot-right a {
+        text-decoration: none;
+        color: white;
+        padding: 20px;
+      }
+      .foot-right li {
+        list-style: none;
+        margin-bottom: 15px;
+      }
+      .links {
+        width: 40%;
+        height: 400px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      .link-1 {
+        width: 100%;
+        height: 50%;
+        color: white;
+        cursor: pointer;
+      }
+
+      .links h1 {
+        font-size: 25px;
+      }
+      .link-1 i {
+        margin: 20px;
+        padding: 20px;
+      }
+      .link-2 {
+        width: 100%;
+        height: 50%;
+        color: white;
+        position: relative;
+      }
+      .box {
+        width: 100px;
+        height: 100px;
+        margin: 20px;
+        padding: 20px;
+        position: absolute;
+        border-radius: 10px;
+        border: 1px solid gray;
+      }
+      .box:hover {
+        cursor: pointer;
+        border: 1px solid white;
+      }
+      .box img {
+        width: 100%;
+      }
+      .box-1 {
+        border: 1px solid gray;
+        width: 100px;
+        height: 100px;
+        margin: 20px;
+        padding: 20px;
+        position: absolute;
+        display: flex;
+        border-radius: 10px;
+      }
+      .box-1:hover {
+        cursor: pointer;
+        border: 1px solid white;
+      }
+      .box-1 img {
+        width: 100%;
+      }
+      @media screen and (max-width: 1040px) {
+        .icons {
+          display: flex;
+          justify-content: center;
+        }
+
+        .nav-left {
+          display: none;
+        }
+        .heart {
+          display: none;
+        }
+        /* .logo{
+          display: flex;
+          justify-content: center;
+        } */
+        .hamburger {
+          display: block;
+        }
+        .nav-left ul {
+          display: none;
+          flex-direction: column;
+          background-color: black;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          width: 100%;
+        }
+        .nav-left ul.active {
+          display: flex;
+        }
+
+        .card-items {
+          grid-template-columns: auto auto;
+        }
+
+        .cards {
+          overflow-x: auto;
+        }
+
+        .cards-items {
+          scroll-snap-align: start;
+        }
+      }
+      @media (max-width: 664px) {
+        .circle {
+          overflow: scroll;
+          /* overflow-x: hidden;
+   overflow-x: hidden; */
+        }
+
+        .circles {
+          width: 150px;
+          height: 150px;
+          margin: 10px 0;
+        }
+
+        .circles p {
+          font-size: 14px;
+          padding: 8px;
+        }
+      }
+      @media (max-width: 980px) {
+        .foot-left, .foot-middle,.foot-right {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="logo" src="./images/puma-icon.jpg" alt="" />
+      <div class="nav-left">
+        <ul>
+          <li><a href="#">New⚡</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Sports</a></li>
+          <li><a href="#">Motorsport</a></li>
+          <li><a href="#">Lifestyle</a></li>
+          <li><a href="#">Kids</a></li>
+          <li><a href="#">Sale</a></li>
+          <li><a href="#">Nitro</a></li>
+        </ul>
+      </div>
+      <div class="hamburger">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+      <div class="nav-right">
+        <button>
+          <i class="fa-solid fa-magnifying-glass" style="color: #fafafa"></i>
+          Search
+        </button>
+        <ul class="icons">
+          <li class="heart">
+            <i class="fa-regular fa-heart" style="color: #fafafa"></i>
+          </li>
+          <li>
+            <i class="fa-solid fa-cart-shopping" style="color: #ffffff"></i>
+          </li>
+          <li><i class="fa-regular fa-user" style="color: #ffffff"></i></li>
+        </ul>
+      </div>
+    </header>
+    <section class="section-1">
+      <h1>END OF SEASON DEALS</h1>
+      <div class="circle">
+        <div class="circles">
+          <p>SNEAKERS UNDER ₹3999</p>
+        </div>
+        <div class="circles">
+          <p>FIRST TIME ON DISCOUNT</p>
+        </div>
+        <div class="circles">
+          <p>SPORTS SHOES UNDER ₹3499</p>
+        </div>
+        <!-- <div class="circles">
+          <p>BUY 2 & GET EXTRA 15% ON NEW STYLES</p>
+        </div> -->
+      </div>
+    </section>
+    <section class="section-2">
+      <div class="contain-1">
+        <img src="./images/background.jpg" alt="" />
+      </div>
+      <div class="contain-2">
+        <h1>FLAT 40% OFF</h1>
+        <p>+EXTRA 15% OFF ON ORDERS ABOVE ₹4499*</p>
+        <p>Discount auto-applied at checkout Ends in</p>
+        <div class="buttons">
+          <button>FOR HIM</button>
+          <button>FOR HER</button>
+          <button>FOR KIDS</button>
+        </div>
+      </div>
+    </section>
+    <section class="section-3">
+      <h1>ICONS, REINVENTED</h1>
+      <p>SHOP THE LATEST & GREATEST</p>
+      <div class="card">
+        <div class="card-items">
+          <img src="./images/Scuderia-Ferrari.avif" alt="" />
+          <p>PUMA FOR SCUDERIA FERRARI HP</p>
+        </div>
+        <div class="card-items">
+          <img src="./images/Manchester-City.avif" alt="" />
+          <p>PUMA FOR SCUDERIA FERRARI HP</p>
+        </div>
+        <div class="card-items">
+          <img src="./images/Palermo-Sneakers.jpeg" alt="" />
+          <p>PALERMO</p>
+        </div>
+        <div class="card-items">
+          <img src="./images/Deviate-NITRO.jpeg" alt="" />
+          <p>NITRO</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-4">
+      <div class="f1">
+        <div class="f1-right">
+          <h1>PUMA X FORMULA 1®</h1>
+          <p>75 YEARS OF F1</p>
+          <button>SHOP NOW</button>
+        </div>
+      </div>
+    </section>
+    <section class="section-5">
+      <div class="emirates">
+        <div class="emirates-left">
+          <h1>THE DEVILS IS<br />IN THE DETAILS</h1>
+          <p>25/26 AC MILAN THIRD KIT</p>
+          <button>Shop Now</button>
+        </div>
+      </div>
+    </section>
+    <section class="section-3">
+      <h1>STEP INTO THE SPOTLIGHT</h1>
+      <p>THE NEW DROP SHINES BRIGHT</p>
+      <div class="card">
+        <div class="card-items">
+          <img src="./images/PUMA X GAME.jpg" alt="" />
+          <p>PUMA X SQUID GAME</p>
+        </div>
+        <div class="card-items">
+          <img src="./images/v-52.jpg" alt="" />
+          <p>V-52</p>
+        </div>
+        <div class="card-items">
+          <img src="./images/hydrox.jpg" alt="" />
+          <p>HYDROX</p>
+        </div>
+        <div class="card-items">
+          <img src="./images/motorsport.jpg" alt="" />
+          <p>NITRO</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-6">
+      <h1>TRENDING NOW</h1>
+      <div class="cards">
+        <div class="cards-items">
+          <img
+            src="./images/(White-1)Clyde-Players-Lane-Sneakers.avif"
+            alt=""
+          />
+          <div class="price">
+            <p>Clyde Players Lane Sneakers</p>
+            <p style="color: red; font-weight: bold">
+              ₹5,999 <br /><strike style="color: gray; font-weight: normal"
+                >₹9,999</strike
+              >
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-items">
+          <img src="./images/(White-2)Majesty-Leather-Sneakers.avif" alt="" />
+          <div class="price">
+            <p>Majesty Leather Sneakers</p>
+            <p style="color: red; font-weight: bold">
+              ₹6,499 <br /><strike style="color: gray; font-weight: normal"
+                >₹7,999</strike
+              >
+            </p>
+          </div>
+        </div>
+        <div class="cards-items">
+          <img src="./images/(White-3)PUMA-x-SQUID-GAME.avif" alt="" />
+          <div class="price">
+            <p>PUMA X SQUID GAME</p>
+            <p style="color: red; font-weight: bold">
+              ₹9,499 <br /><strike style="color: gray; font-weight: normal"
+                >₹11,999</strike
+              >
+            </p>
+          </div>
+        </div>
+        <div class="cards-items">
+          <img src="./images/(White-4).avif" alt="" />
+          <div class="price">
+            <p>X-Ray 2 Square Superior Comfort Sneakers</p>
+            <p style="color: red; font-weight: bold">
+              ₹7,499 <br /><strike style="color: gray; font-weight: normal"
+                >₹8,999</strike
+              >
+            </p>
+          </div>
+        </div>
+        <div class="cards-items">
+          <img
+            src="./images/(White-5)Smash-Pop-Men's-Sneakers-black.avif"
+            alt=""
+          />
+          <div class="price">
+            <p>Smash Pop Men's Sneakers black</p>
+            <p style="color: red; font-weight: bold">
+              ₹6,499 <br /><strike style="color: gray; font-weight: normal"
+                >₹7,999</strike
+              >
+            </p>
+          </div>
+        </div>
+        <div class="cards-items">
+          <img src="./images/(White-5)Smash-Pop-Men's-Sneakers.avif" alt="" />
+          <div class="price">
+            <p>Men Perforated Courtismo Sneakers</p>
+            <p style="color: red; font-weight: bold">
+              ₹2,499 <br /><strike style="color: gray; font-weight: normal"
+                >₹5,999</strike
+              >
+            </p>
+          </div>
+        </div>
+        <div class="cards-items">
+          <img
+            src="./images/(White-6) PLAY-LOUD-Suede-XL-Sneakers.avif"
+            alt=""
+          />
+          <div class="price">
+            <p>PLAY LOUD Suede XL Sneakers</p>
+            <p style="color: red; font-weight: bold">
+              ₹6,299 <br /><strike style="color: gray; font-weight: normal"
+                >₹8,999</strike
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="foot-left">
+        <h1>SUPPORT</h1>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Promotional & Sale</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Shoe Care</a></li>
+          <li><a href="#">Teach Glossary</a></li>
+          <li><a href="#">Inititate Return / Exchange</a></li>
+          <li><a href="#">Sneakers</a></li>
+          <li><a href="#">Nitro</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="foot-middle">
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">My Account</a></li>
+          <li><a href="#">Exchange & Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Shoes</a></li>
+          <li><a href="#">Running Shoes</a></li>
+          <li><a href="#">End of Season Sale</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+      <div class="foot-right">
+        <h1>ABOUT</h1>
+        <ul>
+          <li><a href="#">GO WILD</a></li>
+          <li><a href="#">Company</a></li>
+          <li><a href="#">Corporate News</a></li>
+          <li><a href="#">Press Center</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Investors</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">PUMA Articles</a></li>
+        </ul>
+      </div>
+      <div class="links">
+        <div class="link-1">
+          <h1>STAY UP TO DATE</h1>
+          <i class="fa-brands fa-youtube fa-2xl" style="color: #ffffff"></i>
+          <i class="fa-brands fa-x-twitter fa-2xl" style="color: #ffffff"></i>
+          <i class="fa-brands fa-pinterest fa-2xl" style="color: #ffffff"></i>
+          <i class="fa-brands fa-instagram fa-2xl" style="color: #ffffff"></i>
+          <i class="fa-brands fa-facebook fa-2xl" style="color: #ffffff"></i>
+        </div>
+        <div class="link-2">
+          <h1>EXPLORE</h1>
+          <div class="box">
+            <img src="./images/puma-icon.jpg" alt="" />
+            <p style="text-align: center">APP</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
